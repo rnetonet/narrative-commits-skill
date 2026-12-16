@@ -127,26 +127,18 @@ type(scope): imperative summary, up to ~72 characters
 - No trailing period in the subject.
 - If the repo history uses a different convention, follow the repo.
 
-Save the message to make the manual commit easy:
+Do not write the message to a file and do not hand the human a `git commit` command. The message lives in the conversation, where the human copies it into their own commit tool.
 
-```bash
-cat > "$(git rev-parse --git-dir)/SUGGESTED_COMMIT_MSG" <<'MSG'
-...message...
-MSG
-```
+With the block's files already staged (Step 3), show the human, in this order:
 
-Show the human:
+1. Block `n/total` and its purpose, in one line.
+2. The staged files (`git diff --staged --stat`).
+3. The full suggested commit message — subject, blank line and bullets — in a single code block, so it can be copied as is.
+4. One short request: review the staged files, commit with this message (editing it if you like), and reply "ok" to move on.
 
-1. Block `n/total` and its purpose.
-2. `git diff --staged --stat`.
-3. The suggested message in a code block.
-4. The command to commit while reviewing the message:
-   ```bash
-   git commit -e -F "$(git rev-parse --git-dir)/SUGGESTED_COMMIT_MSG"
-   ```
-5. An explicit request: review the index, adjust if needed, commit, and tell me when to continue.
+Nothing else: no commit commands, no file paths for the message, no recap of later blocks.
 
-**Stop and wait.**
+**Stop and wait for the human's OK.**
 
 ## Step 5 — After the human's OK
 
@@ -167,4 +159,3 @@ When the working tree is clean (or only holds changes the human chose to leave o
 
 - List the commits created (`git log --oneline <base>..HEAD`).
 - Propose a short PR description in the detected language: the goal in 1–2 sentences and the commit sequence as a review guide.
-- Delete `SUGGESTED_COMMIT_MSG`.

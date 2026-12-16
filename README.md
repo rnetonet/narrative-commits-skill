@@ -7,8 +7,8 @@ An Agent Skill that splits uncommitted changes into a sequence of logical commit
 1. **Detect.** The agent picks the commit language from `git log`, then the README, then the conversation, and checks that you are not on the default branch (it proposes a branch name if you are).
 2. **Plan.** It groups the changes into blocks (preparation, infrastructure, core, integration, tests, docs) and waits for you to approve the plan.
 3. **Stage.** It stages one block, including selected hunks of a file via `git apply --cached`.
-4. **Suggest.** It writes a Conventional Commit message to `.git/SUGGESTED_COMMIT_MSG`, ready for `git commit -e -F "$(git rev-parse --git-dir)/SUGGESTED_COMMIT_MSG"`.
-5. **Wait.** After your OK it verifies the commit and moves to the next block.
+4. **Suggest.** It shows the staged files and a Conventional Commit message in the conversation, ready to copy.
+5. **Wait.** You commit the staged block yourself and reply "ok"; the agent verifies the commit and moves to the next block.
 6. **Wrap up.** It proposes a PR description that uses the commits as a review guide.
 
 The skill never runs `git commit`, `git push`, `git reset --hard`, `git stash` or `git clean`, and never changes file contents in the working tree.

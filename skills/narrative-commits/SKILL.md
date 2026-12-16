@@ -1,6 +1,6 @@
 ---
 name: narrative-commits
-description: Splits uncommitted working-tree changes into logical commits that tell the PR's story: stages each block, suggests a Conventional Commit message, and waits for the human to commit.
+description: "Splits uncommitted working-tree changes into logical commits that tell the PR's story: stages each block, suggests a Conventional Commit message, and waits for the human to commit."
 ---
 
 # Narrative commits
